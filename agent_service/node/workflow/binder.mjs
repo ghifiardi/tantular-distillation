@@ -143,14 +143,17 @@ export function renderClaim(c, locale = 'id-ID') {
   return `${c.display.text} ${ctx}`;
 }
 
-/** Deterministic service text: the same binder checks it, so a fallback can never assert more than a model could. */
+/**
+ * Deterministic service text: the same binder checks it, so a fallback can never assert more than a model could.
+ * Source labels (group names, subject/column names) are never written as free text here: they may contain digits,
+ * which the binder refuses outside placeholders. renderClaim() already prints subject, group and period with every value.
+ */
 export function serviceTemplate(claims, locale = 'id-ID') {
-  const id = locale === 'id-ID';
   const total = claims.find(c => c.kind === 'total_sum');
-  const out = [id ? `Total ${total.subject} untuk periode ini adalah [[${total.claim_id}]].` : `Total ${total.subject} for the period is [[${total.claim_id}]].`];
+  const out = [locale === 'id-ID' ? `Total untuk periode ini adalah [[${total.claim_id}]].` : `Total for the period is [[${total.claim_id}]].`];
   for (const g of claims.filter(c => c.kind === 'group_sum')) {
     const extra = claims.filter(c => c.group === g.group && (c.kind === 'group_share' || c.kind === 'group_rank')).map(c => ` [[${c.claim_id}]]`).join('');
-    out.push(id ? `${g.group}: [[${g.claim_id}]]${extra}.` : `${g.group}: [[${g.claim_id}]]${extra}.`);
+    out.push(`[[${g.claim_id}]]${extra}.`);
   }
   return out.join('\n');
 }

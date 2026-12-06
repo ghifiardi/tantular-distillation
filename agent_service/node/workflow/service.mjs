@@ -341,7 +341,10 @@ export function createWorkflow({ dbFile, principals, model = null, modelProfile 
     if (fallback) {
       const t = serviceTemplate(claims, locale);
       const b = bindNarrative(t, claims, { locale });
-      if (!b.ok) throw new Error(`service template failed the binder: ${b.code}`);
+      if (!b.ok) { // terminal, never a run stuck in `running`; a model attempt's cost is still settled
+        if (settle) tx(settle);
+        throw new StepError('service_template_failed', `The service fallback narrative failed the binder: ${b.code}.`);
+      }
       doc = { ...(doc ?? {}), authored_by: 'service', fallback, template: t, rendered: b.rendered, claim_refs: b.claim_refs, checks: b.checks };
     }
     const name = which === 'finance' ? 'finance_narrative.json' : 'exec_narrative.json';

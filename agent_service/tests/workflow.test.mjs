@@ -207,6 +207,31 @@ test('preservation: model error, empty answer, timeout and binder rejection keep
   }
 });
 
+test('fallback narrative completes when labels or the amount column contain digits (disabled and model-error paths)', async () => {
+  const CASES = [
+    ['group label with digits', 'region,revenue\nRegion 1,100\nRegion 2,50\n', 'revenue'],
+    ['amount column with digits', 'region,total_2026\nJakarta,100\nBandung,50\n', 'total_2026'],
+  ];
+  const modes = [
+    ['narratives disabled', null, { finance: false, executive: false }, 'narrative_disabled'],
+    ['model error', fake({ finance: [() => { throw Object.assign(new Error('Model gateway returned 500.'), { code: 'model_http_error' }); }] }), { finance: true, executive: false }, 'model_http_error'],
+  ];
+  for (const [name, csv, col] of CASES) for (const [mode, model, narrative, fb] of modes) {
+    const t = await start({ model });
+    try {
+      const src = (await t.call('POST', '/v1/workflow-sources', { name: 'x.csv', format: 'csv', content: csv, synthetic: true })).json.id;
+      const base = t.runBody(await t.source());
+      const res = await t.call('POST', '/v1/workflow-runs', { ...base, source_id: src, amount_column: col, group_column: 'region', narrative, ...(model ? { consent: { model_inference: true } } : {}) });
+      assert.equal(res.status, 202, res.text);
+      const r = await t.atGate(res.json.id, 4);
+      assert.equal(r.status, 'awaiting_approval', `${name}/${mode}: ${JSON.stringify(r.error)}`);
+      const NF = JSON.parse((await t.artifact(res.json.id, 'finance_narrative.json')).text);
+      assert.equal(NF.authored_by, 'service'); assert.equal(NF.fallback.code, fb);
+      assert.ok(NF.checks.includes('no_digits') && NF.rendered.length > 0, `${name}/${mode}: passed the binder`);
+    } finally { await t.stop(); }
+  }
+});
+
 test('approvals: wrong principal, wrong tenant, self-approval, stale digest, expiry, replay and idempotency', async () => {
   const t = await start();
   try {
