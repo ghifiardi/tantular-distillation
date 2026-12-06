@@ -54,5 +54,20 @@ class Handler(BaseHTTPRequestHandler):
             return self.respond(502, {"error": "Model gateway request failed"})
 
 
+def check_distinct_keys(environ=None):
+    """Return an error message (names only, never values) if the keys are equal."""
+    env = os.environ if environ is None else environ
+    agent_key = env.get("AGENT_API_KEY")
+    gateway_key = env.get("TANTULAR_GATEWAY_KEY")
+    if agent_key and gateway_key and hmac.compare_digest(agent_key.encode(), gateway_key.encode()):
+        return "AGENT_API_KEY must differ from TANTULAR_GATEWAY_KEY; refusing to start."
+    return None
+
+
 if __name__ == "__main__":
+    _err = check_distinct_keys()
+    if _err:
+        import sys
+        print(_err, file=sys.stderr)
+        sys.exit(1)
     ThreadingHTTPServer(("127.0.0.1", int(os.environ.get("PORT", "8080"))), Handler).serve_forever()
