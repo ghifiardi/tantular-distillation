@@ -157,6 +157,24 @@ test('binder: tied ranks cannot be called highest; service template always binds
   for (const c of [claims, tie]) assert.equal(bindNarrative(serviceTemplate(c), c).ok, true);
 });
 
+test('service template binds when labels or the amount column name contain digits (and in en-US)', () => {
+  for (const [csv, over] of [
+    ['region,revenue\nRegion 1,100\nRegion 2,50\n', {}],
+    ['region,total_2026\nJakarta,100\nBandung,50\n', { amount_column: 'total_2026' }],
+    ['region,total_2026\nZona 10,100\nZona 20,50\n', { amount_column: 'total_2026' }]]) {
+    const c = finance(csv, over).claims;
+    for (const locale of ['id-ID', 'en-US']) {
+      const t = serviceTemplate(c, locale);
+      assert.ok(!/\p{Nd}/u.test(t.replace(/\[\[C\d+\]\]/g, '')), 'no free-text digits');
+      const b = bindNarrative(t, c, { locale });
+      assert.equal(b.ok, true, JSON.stringify(b));
+      assert.match(b.rendered, /Region 1|Zona 10|total_2026|Jakarta/, 'labels still appear, via the rendered claims');
+    }
+  }
+  const dig = finance('region,revenue\nRegion 1,100\n').claims;
+  assert.equal(bindNarrative('Region 1 memimpin [[C02]].', dig).code, 'unbound_number', 'model text digit rule unchanged');
+});
+
 test('rendering escapes source text and model text', () => {
   const r = finance('region,revenue\n<script>alert(1)</script>,1\n');
   const report = { run_id: 'r', source: { name: 'x' }, inputs: INPUTS, claims: r.claims, reconciliation: { sum_of_groups_equals_total: true, row_accounting: r.accounting }, diagnostics: { warnings: [] } };
