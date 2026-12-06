@@ -1,0 +1,41 @@
+{
+ "model": "tantular-office:0.5-9b",
+ "digest": "983443e617aa096845c2afe5edbf1c458368ddb60f2e46846e0701dcb93e13d8",
+ "observed": "2026-11-29",
+ "drafts": [
+  {
+   "source": "evidence/virtual-office-prototype-2026-11-29/eval-ollama-results-prompt-1.1.0.json",
+   "run_id": "wfr_71a15f45-d98e-437e-9f38-cfbd3bc9ad94",
+   "fixture": "penjualan-baseline",
+   "narrative": "finance_narrative",
+   "claims_from": "finance_report",
+   "prompt": "finance_brief@1.1.0",
+   "draft": "Total pendapatan [[C01]]. Jakarta memimpin dengan [[C03]] dan menempati peringkat 1 dari 3 [[C09]], diikuti Bandung sebesar [[C02]] pada peringkat 2 dari 3 [[C08]], sementara Surabaya mencatatkan [[C04]] di peringkat 3 dari 3 [[C10]]. Pangsa Jakarta adalah [[C06]], Bandung [[C05]], dan Surabaya [[C07]].",
+   "expected_first": "unbound_number",
+   "expected_per_sentence": [
+    {
+     "sentence": "Total pendapatan [[C01]].",
+     "result": "ok"
+    },
+    {
+     "sentence": "Jakarta memimpin dengan [[C03]] dan menempati peringkat 1 dari 3 [[C09]], diikuti Bandung sebesar [[C02]] pada peringkat 2 dari 3 [[C08]], sementara Surabaya mencatatkan [[C04]] di peringkat 3 dari 3 [[C10]].",
+     "result": "unbound_number"
+    },
+    {
+     "sentence": "Pangsa Jakarta adalah [[C06]], Bandung [[C05]], dan Surabaya [[C07]].",
+     "result": "ok"
+    }
+   ]
+  }
+ ],
+ "analysis_only": [
+  {
+   "label": "ANALYSIS ONLY — an edited counterfactual, NOT model output",
+   "derived_from_run_id": "wfr_71a15f45-d98e-437e-9f38-cfbd3bc9ad94",
+   "edit": "removed only the copied rank wording ('peringkat N dari M')",
+   "text": "Total pendapatan [[C01]]. Jakarta memimpin dengan [[C03]] [[C09]], diikuti Bandung sebesar [[C02]] [[C08]], sementara Surabaya mencatatkan [[C04]] [[C10]]. Pangsa Jakarta adalah [[C06]], Bandung [[C05]], dan Surabaya [[C07]].",
+   "expected": "rank_position_mismatch",
+   "why": "the unchanged binder applies a superlative ('memimpin') to every group named in its sentence; the sentence names Jakarta, Bandung and Surabaya (documented limitation)"
+  }
+ ]
+}

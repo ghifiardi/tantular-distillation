@@ -1,0 +1,130 @@
+gui/501/com.example.fixture = {
+	active count = 0
+	path = <redacted>
+	type = LaunchAgent
+	state = not running
+
+	program = <redacted>
+	inherited environment = {
+		SSH_AUTH_SOCK => /var/run/com.apple.launchd.oNAmh0hRGl/Listeners
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		OSLogRateLimit => 64
+		MallocSpaceEfficient => 1
+		XPC_SERVICE_NAME => com.apple.Maps.mapssyncd
+	}
+
+	domain = <redacted>
+	asid = <redacted>
+	minimum runtime = <redacted>
+	base minimum runtime = <redacted>
+	exit timeout = <redacted>
+	runs = <redacted>
+	last exit reason = <redacted>
+	last jetsam exit details = <redacted>
+
+	event triggers = {
+		com.apple.Maps.MapsSync.activity => {
+			keepalive = <redacted>
+			service = <redacted>
+			stream = <redacted>
+			monitor = <redacted>
+			descriptor = {
+				"RequiresExternalPower" => true
+				"RequiresNetworkConnectivity" => true
+				"RepeatingTask" => {
+					"Interval" => 86400
+				}
+				"Priority" => "Maintenance"
+			}
+		}
+	}
+
+	endpoints = {
+		"<redacted>" = {
+			port = <redacted>
+			active = <redacted>
+			managed = <redacted>
+			reset = <redacted>
+			hide = <redacted>
+			watching = <redacted>
+		}
+		"<redacted>" = {
+			port = <redacted>
+			active = <redacted>
+			managed = <redacted>
+			reset = <redacted>
+			hide = <redacted>
+			watching = <redacted>
+		}
+		"<redacted>" = {
+			port = <redacted>
+			active = <redacted>
+			managed = <redacted>
+			reset = <redacted>
+			hide = <redacted>
+			watching = <redacted>
+		}
+		"<redacted>" = {
+			port = <redacted>
+			active = <redacted>
+			managed = <redacted>
+			reset = <redacted>
+			hide = <redacted>
+			watching = <redacted>
+		}
+		"<redacted>" = {
+			port = <redacted>
+			active = <redacted>
+			managed = <redacted>
+			reset = <redacted>
+			hide = <redacted>
+			watching = <redacted>
+		}
+	}
+
+	event channels = {
+		"<redacted>" = {
+			port = <redacted>
+			active = <redacted>
+			managed = <redacted>
+			reset = <redacted>
+			hide = <redacted>
+			watching = <redacted>
+		}
+	}
+
+	resource coalition = {
+		ID = <redacted>
+		type = <redacted>
+		state = active
+		active count = <redacted>
+		name = <redacted>
+	}
+
+	jetsam coalition = {
+		ID = <redacted>
+		type = <redacted>
+		state = active
+		active count = <redacted>
+		name = <redacted>
+	}
+
+	spawn type = <redacted>
+	jetsam priority = <redacted>
+	jetsam memory limit (active, soft) = <redacted>
+	jetsam memory limit (inactive, hard) = <redacted>
+	jetsamproperties category = <redacted>
+	jetsam thread limit = <redacted>
+	cpumon = <redacted>
+	exponential throttling grace limit = <redacted>
+	job state = <redacted>
+	sanitizer flags = <redacted>
+
+	properties = <redacted>
+}

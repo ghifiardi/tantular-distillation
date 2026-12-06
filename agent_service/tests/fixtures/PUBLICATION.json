@@ -1,0 +1,30 @@
+{
+  "scope": "Regression fixtures derived from synthetic service exercises. Original historical evidence remains local and unchanged.",
+  "redactions": [
+    {
+      "path": "agent_service/tests/fixtures/oq/phase0-2026-11-30-backup-report.json",
+      "original_sha256": "c7785de8ae865f631015ab61c552aeadbb9a4e9b254bdd3ff63a8f0088e13f1d",
+      "published_sha256": "737d8354861169a344c0929b1d36a88b2b21ba680436147410ca6e8f05f16c7f",
+      "change": "Local home path replaced by /Users/operator in the publication copy only."
+    },
+    {
+      "path": "agent_service/tests/fixtures/oq/phase0-2026-11-30-manifest.json",
+      "original_sha256": "eb086d68cf71bd91e088c153dff4302e260423f0eedcb04063dfd7be95e82714",
+      "published_sha256": "0dfa3dc0fca97217a5e7cde70bb4a43d63f699e7cb5c408ba746f5c1b0d50494",
+      "change": "Local home path replaced by /Users/operator in the publication copy only."
+    },
+    {
+      "path": "agent_service/tests/fixtures/oq/phase0-2026-11-30-restore-report.json",
+      "original_sha256": "ed60e0a53b4e04ef2a85c6b4aca38e62cf69f9d8e2e3c1bc8fbaea0e8f04004a",
+      "published_sha256": "dfa13921077044eb9d13b8e5281c36d64886575de847ae54d97ce42370716bf4",
+      "change": "Local home path replaced by /Users/operator in the publication copy only."
+    },
+    {
+      "path": "agent_service/tests/fixtures/oq/service-launchd-2026-11-29.jsonl",
+      "original_sha256": "11c79eebd64d46b77d1436f98083a93d73da96a968c9cfa49de44810df69ea5e",
+      "published_sha256": "23f268f5439c50e3f9dca4809d6ec05d5b408310bda10d1e7fd915fb47ddaaa0",
+      "change": "Local home path replaced by /Users/operator in the publication copy only."
+    }
+  ],
+  "note": "Checksums inside historical backup fixtures name original backup bytes and are not an inventory of this publication."
+}

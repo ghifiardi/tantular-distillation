@@ -1,0 +1,72 @@
+name: agent-service-factory-preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Model profile to check without making an inference request
+        type: choice
+        options: [claude, glm-5.4, glm-5.3-flash]
+        default: claude
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check required credential presence without printing values
+        env:
+          HAS_FACTORY_TOKEN: ${{ secrets.FACTORY_TOKEN != '' }}
+          HAS_CLAUDE_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+          HAS_ZAI_KEY: ${{ secrets.ZAI_API_KEY != '' }}
+          HAS_LOG_KEY: ${{ secrets.FACTORY_LOG_KEY != '' }}
+          SELECTED_PROFILE: ${{ inputs.profile }}
+        run: |
+          missing=0
+          if [ "$HAS_FACTORY_TOKEN" != true ]; then echo 'Missing: FACTORY_TOKEN'; missing=1; fi
+          case "$SELECTED_PROFILE" in
+            claude)
+              if [ "$HAS_CLAUDE_TOKEN" != true ]; then echo 'Missing: CLAUDE_CODE_OAUTH_TOKEN'; missing=1; fi ;;
+            glm-5.4|glm-5.3-flash)
+              if [ "$HAS_ZAI_KEY" != true ]; then echo 'Missing: ZAI_API_KEY'; missing=1; fi ;;
+            *) echo 'Unsupported model profile'; missing=1 ;;
+          esac
+          if [ "$HAS_LOG_KEY" != true ]; then echo 'Missing: FACTORY_LOG_KEY'; missing=1; fi
+          exit "$missing"
+      - name: Verify factory-token repository access
+        env:
+          GH_TOKEN: ${{ secrets.FACTORY_TOKEN }}
+        run: |
+          gh api repos/ghifiardi/software-factory --silent
+          gh api repos/ghifiardi/software-factory-data --silent
+          gh api repos/ghifiardi/tantular-distillation --silent
+      - name: Verify central registration and positive path scope
+        env:
+          GH_TOKEN: ${{ secrets.FACTORY_TOKEN }}
+          SELECTED_PROFILE: ${{ inputs.profile }}
+        run: |
+          gh api repos/ghifiardi/software-factory/contents/factory/factory.yaml -H 'Accept: application/vnd.github.raw+json' > "$RUNNER_TEMP/factory.yaml"
+          python -m pip install --quiet pyyaml
+          python - "$RUNNER_TEMP/factory.yaml" <<'PY'
+          import os, sys, yaml
+          with open(sys.argv[1]) as f:
+              config = yaml.safe_load(f)
+          name = 'ghifiardi/tantular-distillation'
+          assert name in config['repos']['allow'], 'Repository is not enrolled'
+          scope = config['repos']['settings'][name]
+          assert scope.get('allowed_paths'), 'Positive path scope is missing'
+          assert 'agent_service/evidence/**' in scope['protected_paths'], 'Evidence protection is missing'
+          profile = os.environ['SELECTED_PROFILE']
+          assert profile in scope.get('inference_profiles', []), 'Model profile is not enabled for this repository'
+          chosen = config['inference']['profiles'][profile]
+          assert chosen['provider'] == ('claude-subscription' if profile == 'claude' else 'zai-coding')
+          if profile != 'claude':
+              assert chosen['model'] == profile, 'GLM model identity does not match the selected profile'
+          print('Central repository registration and evidence protection found.')
+          print('Selected model profile:', profile)
+          print('Claude GitHub App authorization must also be confirmed before implementation.')
+          PY

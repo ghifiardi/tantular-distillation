@@ -1,0 +1,107 @@
+{
+ "model": "tantular-office:0.5-9b",
+ "digest": "983443e617aa096845c2afe5edbf1c458368ddb60f2e46846e0701dcb93e13d8",
+ "observed": "2026-11-29",
+ "drafts": [
+  {
+   "source": "evidence/virtual-office-prototype-2026-11-29/eval-ollama-results.json",
+   "run_id": "wfr_6aa81abb-3294-4e06-9230-7f40332a6aa7",
+   "fixture": "penjualan-baseline",
+   "narrative": "finance_narrative",
+   "claims_from": "finance_report",
+   "prompt": "finance_brief@1.0.0",
+   "draft": "Total pendapatan untuk November 2026 adalah [[C01]], yang terdiri dari empat kelompok wilayah tanpa data yang hilang [[C12]]. Jakarta mencatat kontribusi tertinggi dengan [[C03]] dan pangsa terbesar sebesar [[C06]], sementara Bandung berada di peringkat kedua dengan [[C02]] dan Surabaya menempati posisi ketiga dengan [[C04]].",
+   "expected_first": "unbound_number",
+   "expected_per_sentence": [
+    {
+     "sentence": "Total pendapatan untuk November 2026 adalah [[C01]], yang terdiri dari empat kelompok wilayah tanpa data yang hilang [[C12]].",
+     "result": "unbound_number"
+    },
+    {
+     "sentence": "Jakarta mencatat kontribusi tertinggi dengan [[C03]] dan pangsa terbesar sebesar [[C06]], sementara Bandung berada di peringkat kedua dengan [[C02]] dan Surabaya menempati posisi ketiga dengan [[C04]].",
+     "result": "unbound_comparison"
+    }
+   ]
+  },
+  {
+   "source": "evidence/virtual-office-prototype-2026-11-29/eval-ollama-results.json",
+   "run_id": "wfr_6aa81abb-3294-4e06-9230-7f40332a6aa7",
+   "fixture": "penjualan-baseline",
+   "narrative": "executive_narrative",
+   "claims_from": "exec_projection",
+   "prompt": "exec_brief@1.0.0",
+   "draft": "Berdasarkan KLAIM TERVERIFIKASI yang telah disetujui, berikut ringkasan eksekutif untuk pimpinan:\n\nTotal pendapatan klaim pada periode ini mencapai [[C01]], dengan Jakarta sebagai kontributor terbesar sebesar [[C03]] dan menduduki peringkat pertama dari tiga wilayah [[C09]]. Bandung menyumbang porsi signifikan di tingkat kelompok sebesar [[C02]] dengan kontribusi relatif [[C05]] dan menempati posisi kedua dalam perankingan [[C08]]. Sementara itu, Surabaya mencatatkan nilai [[C04]] dengan bagian kelompok [[C07]] dan berada pada peringkat ketiga [[C10]].",
+   "expected_first": "unbound_quantity",
+   "expected_per_sentence": [
+    {
+     "sentence": "Berdasarkan KLAIM TERVERIFIKASI yang telah disetujui, berikut ringkasan eksekutif untuk pimpinan:",
+     "result": "ok"
+    },
+    {
+     "sentence": "Total pendapatan klaim pada periode ini mencapai [[C01]], dengan Jakarta sebagai kontributor terbesar sebesar [[C03]] dan menduduki peringkat pertama dari tiga wilayah [[C09]].",
+     "result": "unbound_quantity"
+    },
+    {
+     "sentence": "Bandung menyumbang porsi signifikan di tingkat kelompok sebesar [[C02]] dengan kontribusi relatif [[C05]] dan menempati posisi kedua dalam perankingan [[C08]].",
+     "result": "ok"
+    },
+    {
+     "sentence": "Sementara itu, Surabaya mencatatkan nilai [[C04]] dengan bagian kelompok [[C07]] dan berada pada peringkat ketiga [[C10]].",
+     "result": "ok"
+    }
+   ]
+  },
+  {
+   "source": "evidence/virtual-office-prototype-2026-11-29/eval-ollama-results.json",
+   "run_id": "wfr_d784627e-e4ee-4335-a80a-77e5643af8f8",
+   "fixture": "desimal-sepuluh-sen",
+   "narrative": "finance_narrative",
+   "claims_from": "finance_report",
+   "prompt": "finance_brief@1.0.0",
+   "draft": "Data konteks telah berhasil dibaca. Berikut ringkasan keuangan:\n\nTotal nilai klaim yang diverifikasi untuk periode November 2026 adalah [[C01]]. Data terdiri dari [[C08]] baris dengan tidak ada baris kosong, sebagaimana dilaporkan dalam [[C09]]. Kelompok Bogor dan Depok masing-masing menyumbang [[C04]] dan [[C05]], keduanya menempati peringkat yang sama yaitu [[C06]] dan [[C07]].",
+   "expected_first": "unbound_number",
+   "expected_per_sentence": [
+    {
+     "sentence": "Data konteks telah berhasil dibaca.",
+     "result": "ok"
+    },
+    {
+     "sentence": "Berikut ringkasan keuangan:",
+     "result": "ok"
+    },
+    {
+     "sentence": "Total nilai klaim yang diverifikasi untuk periode November 2026 adalah [[C01]].",
+     "result": "unbound_number"
+    },
+    {
+     "sentence": "Data terdiri dari [[C08]] baris dengan tidak ada baris kosong, sebagaimana dilaporkan dalam [[C09]].",
+     "result": "ok"
+    },
+    {
+     "sentence": "Kelompok Bogor dan Depok masing-masing menyumbang [[C04]] dan [[C05]], keduanya menempati peringkat yang sama yaitu [[C06]] dan [[C07]].",
+     "result": "ok"
+    }
+   ]
+  },
+  {
+   "source": "evidence/virtual-office-prototype-2026-11-29/eval-ollama-results.json",
+   "run_id": "wfr_d784627e-e4ee-4335-a80a-77e5643af8f8",
+   "fixture": "desimal-sepuluh-sen",
+   "narrative": "executive_narrative",
+   "claims_from": "exec_projection",
+   "prompt": "exec_brief@1.0.0",
+   "draft": "Total klaim yang diverifikasi untuk periode [[C01]] menunjukkan kontribusi setara antara wilayah Bogor dan Depok, masing-masing menyumbang separuh dari keseluruhan nilai. Kedua wilayah tersebut menempati posisi peringkat pertama secara seri dalam kelompok wilayah mereka [[C06]][[C07]].",
+   "expected_first": "unbound_quantity",
+   "expected_per_sentence": [
+    {
+     "sentence": "Total klaim yang diverifikasi untuk periode [[C01]] menunjukkan kontribusi setara antara wilayah Bogor dan Depok, masing-masing menyumbang separuh dari keseluruhan nilai.",
+     "result": "unbound_quantity"
+    },
+    {
+     "sentence": "Kedua wilayah tersebut menempati posisi peringkat pertama secara seri dalam kelompok wilayah mereka [[C06]][[C07]].",
+     "result": "ok"
+    }
+   ]
+  }
+ ]
+}
