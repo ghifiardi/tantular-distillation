@@ -188,4 +188,6 @@ jobs:
 
       - name: Run the suite without the corpus
         run: |
-          .venv/bin/python -m pytest tests/ -q -m "not requires_local_corpus"
+          # agent_service/tests/ holds the service's Python tests (e.g. the key-separation
+          # startup check); its Node tests run in agent-service-tests.yml.
+          .venv/bin/python -m pytest tests/ agent_service/tests/ -q -m "not requires_local_corpus"
