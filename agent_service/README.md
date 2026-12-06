@@ -1,6 +1,6 @@
 # Document API prototype
 
-Set `TANTULAR_GATEWAY_KEY` and a separate `AGENT_API_KEY` in the environment, then run `python -m agent_service.app` from the `tantular-distillation` root (it fails with `No module named 'agent_service'` from any other folder). The service listens on localhost port 8080 (`PORT` overrides it). `TANTULAR_MODEL` (default `ghifidanukusumo/tantular:latest`) and `TANTULAR_BASE_URL` (default `https://openai.ina17.com/v1`) are optional overrides. The service appends `/chat/completions` to the base URL, so a custom one must include the `/v1` path. Use a different value for `AGENT_API_KEY` than for the gateway key; the code does not check this.
+Set `TANTULAR_GATEWAY_KEY` and a separate `AGENT_API_KEY` in the environment, then run `python -m agent_service.app` from the `tantular-distillation` root (it fails with `No module named 'agent_service'` from any other folder). The service listens on localhost port 8080 (`PORT` overrides it). `TANTULAR_MODEL` (default `ghifidanukusumo/tantular:latest`) and `TANTULAR_BASE_URL` (default `https://openai.ina17.com/v1`) are optional overrides. The service appends `/chat/completions` to the base URL, so a custom one must include the `/v1` path. Use a different value for `AGENT_API_KEY` than for the gateway key; the service refuses to start if the two are equal.
 
 Send `POST /v1/document-tasks` with `Authorization: Bearer <AGENT_API_KEY>` and JSON such as `{"task":"Summarize in Indonesian", "document":"..."}`. The response contains `output` and `model`.
 
