@@ -57,8 +57,13 @@ export function computeFinance(tok, inputs, dataset) {
       if (g.length > LIMITS.groupLabel || g.includes('[[') || /[\u0000-\u001f]/.test(g)) throw new StepError('group_label_invalid', `Group label on line ${line} is not usable.`, { line });
     }
     acc.included++;
-    total = addChecked(total, v);
-    if (gi >= 0) groups.set(g, addChecked(groups.get(g) ?? 0n, v));
+    try {
+      total = addChecked(total, v);
+      if (gi >= 0) groups.set(g, addChecked(groups.get(g) ?? 0n, v));
+    } catch (e) {
+      if (!(e instanceof MoneyError)) throw e;
+      throw new StepError('amount_out_of_range', `A running sum exceeds 10^18 minor units at line ${line}.`, { line }); // no amounts in the message
+    }
   });
   // Values are never reported, only line numbers and the first failing rule.
   if (acc.rejected) throw new StepError(rejectCode, `${acc.rejected} amount cell(s) rejected (${rejectCode}).`, { lines: rejected });

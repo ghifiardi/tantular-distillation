@@ -90,6 +90,17 @@ test('raw tokenizer agrees with the shared parser and detects divergence', () =>
   assert.equal(code(() => checkAgainstDataset(tokenizeCsv('a,b\nx,1\n'), parseCSV('a,b\nx,2\n'))), 'raw_parse_divergence');
 });
 
+test('running total and group sums that overflow fail as StepError amount_out_of_range with a line, without values', () => {
+  const big = '600000000000000000';
+  for (const over of [{ group_column: null }, { group_column: 'region' }]) {
+    let err; try { finance(`region,revenue\nA,${big}\nA,${big}\n`, { ...over, scale: 0 }); } catch (e) { err = e; }
+    assert.equal(err?.name, 'Error'); assert.equal(err.code, 'amount_out_of_range'); assert.deepEqual(err.detail, { line: 3 });
+    assert.ok(err.constructor.name === 'StepError' && !err.message.includes(big));
+  }
+  // Group sums overflow while the total stays in range (opposite signs across groups).
+  assert.equal(code(() => finance(`region,revenue\nA,${big}\nB,-${big}\nA,${big}\nB,-${big}\nA,${big}\n`, { scale: 0 })), 'amount_out_of_range');
+});
+
 test('period filter, missing, ties and row accounting', () => {
   const r = finance('tanggal,unit,pendapatan\n2026-11-03,Medan,"1.000.000"\n2026-11-15,Makassar,"2.500.000,50"\n2026-10-30,Medan,"9.999,99"\n2026-11-20,Medan,\n',
     { amount_column: 'pendapatan', group_column: 'unit', number_format: 'id-ID', period: { ...INPUTS.period, column: 'tanggal' } });
