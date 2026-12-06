@@ -1,0 +1,40 @@
+name: agent-service-software-factory
+
+on:
+  issues:
+    types: [opened, labeled]
+
+jobs:
+  triage:
+    if: >-
+      (github.event.action == 'opened' && contains(github.event.issue.labels.*.name, 'factory:agent-service')) ||
+      (github.event.action == 'labeled' && github.event.label.name == 'factory:agent-service')
+    permissions:
+      contents: read
+      issues: write
+    uses: ghifiardi/software-factory/.github/workflows/factory-triage.yml@main
+    with:
+      factory_repo: ghifiardi/software-factory
+      data_repo: ghifiardi/software-factory-data
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      FACTORY_TOKEN: ${{ secrets.FACTORY_TOKEN }}
+      FACTORY_LOG_KEY: ${{ secrets.FACTORY_LOG_KEY }}
+
+  implement:
+    if: >-
+      github.event.action == 'labeled' && github.event.label.name == 'factory:implement' &&
+      contains(github.event.issue.labels.*.name, 'factory:agent-service')
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+    uses: ghifiardi/software-factory/.github/workflows/factory-implement.yml@main
+    with:
+      factory_repo: ghifiardi/software-factory
+      data_repo: ghifiardi/software-factory-data
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      FACTORY_TOKEN: ${{ secrets.FACTORY_TOKEN }}
+      FACTORY_LOG_KEY: ${{ secrets.FACTORY_LOG_KEY }}

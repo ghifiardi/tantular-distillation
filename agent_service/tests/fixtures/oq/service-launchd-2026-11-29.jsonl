@@ -1,0 +1,88 @@
+{"ts":"2026-11-29T12:10:31.786Z","component":"supervisor","event":"supervisor_started","pid":46302,"child":"/Users/operator/2026/Reference & Knowledge Based Information/AI/LLM/godel_agent_prototype/tantular-distillation/agent_service/node/main.mjs","backoff_min_ms":1000,"backoff_max_ms":30000,"stable_ms":60000,"stop_grace_ms":15000}
+{"ts":"2026-11-29T12:10:31.792Z","component":"supervisor","event":"child_started","pid":46302,"child_pid":46304,"start":1,"child":"/Users/operator/2026/Reference & Knowledge Based Information/AI/LLM/godel_agent_prototype/tantular-distillation/agent_service/node/main.mjs"}
+{"ts":"2026-11-29T12:10:31.919Z","component":"agent","event":"notice","pid":46304,"message":"TANTULAR_GATEWAY_KEY is not set: no model is configured; v1 task submission returns 503."}
+{"ts":"2026-11-29T12:10:31.928Z","component":"workflow","event":"inference_mode","pid":46304,"mode":"disabled","reason":"no model configured (TANTULAR_GATEWAY_KEY unset)","model":null}
+{"ts":"2026-11-29T12:10:31.928Z","component":"workflow","event":"configured_allowance","pid":46304,"max_requests":0,"request_seconds":90,"active_seconds":300,"max_model_attempts":1,"applies":false}
+{"ts":"2026-11-29T12:10:31.928Z","component":"workflow","event":"historical_usage","pid":46304,"requests":0,"active_seconds":0,"state_dir":"/Users/operator/.tantular-virtual-office/state","note":"recorded in this state database; history, not an allowance"}
+{"ts":"2026-11-29T12:10:31.929Z","component":"workflow","event":"remaining_allowance","pid":46304,"requests":null,"active_seconds":null,"note":"inference disabled: no model requests will be made"}
+{"ts":"2026-11-29T12:10:31.929Z","component":"workflow","event":"schedules","pid":46304,"count":0,"ids":[],"tick_seconds":30,"unattended_inference":false,"auto_approval":false}
+{"ts":"2026-11-29T12:10:31.936Z","component":"agent","event":"listening","pid":46304,"host":"127.0.0.1","port":8796,"state_dir":"/Users/operator/.tantular-virtual-office/state","ui":"/app/"}
+{"ts":"2026-11-29T12:11:32.450Z","component":"supervisor","event":"stop_requested","pid":46302,"signal":"SIGTERM","child_pid":46304,"grace_ms":15000}
+{"ts":"2026-11-29T12:11:32.451Z","component":"agent","event":"shutdown_started","pid":46304,"reason":"SIGTERM","grace_ms":10000}
+{"ts":"2026-11-29T12:11:32.459Z","component":"agent","event":"shutdown_complete","pid":46304}
+{"ts":"2026-11-29T12:11:32.469Z","component":"supervisor","event":"child_exited","pid":46302,"child_pid":46304,"code":0,"signal":null,"uptime_ms":60680,"expected":true}
+{"ts":"2026-11-29T12:11:32.469Z","component":"supervisor","event":"supervisor_exit","pid":46302,"code":0,"starts":1}
+{"ts":"2026-11-29T12:49:11.174Z","component":"supervisor","event":"supervisor_started","pid":50188,"child":"/Users/operator/2026/Reference & Knowledge Based Information/AI/LLM/godel_agent_prototype/tantular-distillation/agent_service/node/main.mjs","backoff_min_ms":1000,"backoff_max_ms":30000,"stable_ms":60000,"stop_grace_ms":15000}
+{"ts":"2026-11-29T12:49:11.180Z","component":"supervisor","event":"child_started","pid":50188,"child_pid":50190,"start":1,"child":"/Users/operator/2026/Reference & Knowledge Based Information/AI/LLM/godel_agent_prototype/tantular-distillation/agent_service/node/main.mjs"}
+{"ts":"2026-11-29T12:49:11.342Z","component":"agent","event":"notice","pid":50190,"message":"TANTULAR_GATEWAY_KEY is not set: no model is configured; v1 task submission returns 503."}
+{"ts":"2026-11-29T12:49:11.351Z","component":"workflow","event":"inference_mode","pid":50190,"mode":"disabled","reason":"no model configured (TANTULAR_GATEWAY_KEY unset)","model":null}
+{"ts":"2026-11-29T12:49:11.351Z","component":"workflow","event":"configured_allowance","pid":50190,"max_requests":0,"request_seconds":90,"active_seconds":300,"max_model_attempts":1,"applies":false}
+{"ts":"2026-11-29T12:49:11.351Z","component":"workflow","event":"historical_usage","pid":50190,"requests":0,"active_seconds":0,"state_dir":"/Users/operator/.tantular-virtual-office/state","note":"recorded in this state database; history, not an allowance"}
+{"ts":"2026-11-29T12:49:11.351Z","component":"workflow","event":"remaining_allowance","pid":50190,"requests":null,"active_seconds":null,"note":"inference disabled: no model requests will be made"}
+{"ts":"2026-11-29T12:49:11.351Z","component":"workflow","event":"schedules","pid":50190,"count":0,"ids":[],"tick_seconds":30,"unattended_inference":false,"auto_approval":false}
+{"ts":"2026-11-29T12:49:11.367Z","component":"agent","event":"listening","pid":50190,"host":"127.0.0.1","port":8796,"state_dir":"/Users/operator/.tantular-virtual-office/state","ui":"/app/"}
+{"ts":"2026-11-29T12:49:14.344Z","component":"agent","event":"shutdown_started","pid":50190,"reason":"SIGTERM","grace_ms":10000}
+{"ts":"2026-11-29T12:49:14.347Z","component":"agent","event":"shutdown_complete","pid":50190}
+{"ts":"2026-11-29T12:49:21.450Z","component":"supervisor","event":"supervisor_started","pid":50291,"child":"/Users/operator/2026/Reference & Knowledge Based Information/AI/LLM/godel_agent_prototype/tantular-distillation/agent_service/node/main.mjs","backoff_min_ms":1000,"backoff_max_ms":30000,"stable_ms":60000,"stop_grace_ms":15000}
+{"ts":"2026-11-29T12:49:21.453Z","component":"supervisor","event":"child_started","pid":50291,"child_pid":50293,"start":1,"child":"/Users/operator/2026/Reference & Knowledge Based Information/AI/LLM/godel_agent_prototype/tantular-distillation/agent_service/node/main.mjs"}
+{"ts":"2026-11-29T12:49:21.650Z","component":"agent","event":"notice","pid":50293,"message":"TANTULAR_GATEWAY_KEY is not set: no model is configured; v1 task submission returns 503."}
+{"ts":"2026-11-29T12:49:21.661Z","component":"workflow","event":"inference_mode","pid":50293,"mode":"disabled","reason":"no model configured (TANTULAR_GATEWAY_KEY unset)","model":null}
+{"ts":"2026-11-29T12:49:21.661Z","component":"workflow","event":"configured_allowance","pid":50293,"max_requests":0,"request_seconds":90,"active_seconds":300,"max_model_attempts":1,"applies":false}
+{"ts":"2026-11-29T12:49:21.661Z","component":"workflow","event":"historical_usage","pid":50293,"requests":0,"active_seconds":0,"state_dir":"/Users/operator/.tantular-virtual-office/state","note":"recorded in this state database; history, not an allowance"}
+{"ts":"2026-11-29T12:49:21.662Z","component":"workflow","event":"remaining_allowance","pid":50293,"requests":null,"active_seconds":null,"note":"inference disabled: no model requests will be made"}
+{"ts":"2026-11-29T12:49:21.662Z","component":"workflow","event":"schedules","pid":50293,"count":0,"ids":[],"tick_seconds":30,"unattended_inference":false,"auto_approval":false}
+{"ts":"2026-11-29T12:49:21.674Z","component":"agent","event":"listening","pid":50293,"host":"127.0.0.1","port":8796,"state_dir":"/Users/operator/.tantular-virtual-office/state","ui":"/app/"}
+{"ts":"2026-11-29T12:50:13.607Z","component":"supervisor","event":"stop_requested","pid":50291,"signal":"SIGTERM","child_pid":50293,"grace_ms":15000}
+{"ts":"2026-11-29T12:50:13.609Z","component":"agent","event":"shutdown_started","pid":50293,"reason":"SIGTERM","grace_ms":10000}
+{"ts":"2026-11-29T12:50:13.613Z","component":"agent","event":"shutdown_complete","pid":50293}
+{"ts":"2026-11-29T12:50:13.620Z","component":"supervisor","event":"child_exited","pid":50291,"child_pid":50293,"code":0,"signal":null,"uptime_ms":52169,"expected":true}
+{"ts":"2026-11-29T12:50:13.620Z","component":"supervisor","event":"supervisor_exit","pid":50291,"code":0,"starts":1}
+{"ts":"2026-11-29T12:50:16.743Z","component":"supervisor","event":"supervisor_started","pid":50543,"child":"/Users/operator/2026/Reference & Knowledge Based Information/AI/LLM/godel_agent_prototype/tantular-distillation/agent_service/node/main.mjs","backoff_min_ms":1000,"backoff_max_ms":30000,"stable_ms":60000,"stop_grace_ms":15000}
+{"ts":"2026-11-29T12:50:16.748Z","component":"supervisor","event":"child_started","pid":50543,"child_pid":50545,"start":1,"child":"/Users/operator/2026/Reference & Knowledge Based Information/AI/LLM/godel_agent_prototype/tantular-distillation/agent_service/node/main.mjs"}
+{"ts":"2026-11-29T12:50:16.940Z","component":"agent","event":"notice","pid":50545,"message":"TANTULAR_GATEWAY_KEY is not set: no model is configured; v1 task submission returns 503."}
+{"ts":"2026-11-29T12:50:16.949Z","component":"workflow","event":"inference_mode","pid":50545,"mode":"disabled","reason":"no model configured (TANTULAR_GATEWAY_KEY unset)","model":null}
+{"ts":"2026-11-29T12:50:16.949Z","component":"workflow","event":"configured_allowance","pid":50545,"max_requests":0,"request_seconds":90,"active_seconds":300,"max_model_attempts":1,"applies":false}
+{"ts":"2026-11-29T12:50:16.949Z","component":"workflow","event":"historical_usage","pid":50545,"requests":0,"active_seconds":0,"state_dir":"/Users/operator/.tantular-virtual-office/state","note":"recorded in this state database; history, not an allowance"}
+{"ts":"2026-11-29T12:50:16.949Z","component":"workflow","event":"remaining_allowance","pid":50545,"requests":null,"active_seconds":null,"note":"inference disabled: no model requests will be made"}
+{"ts":"2026-11-29T12:50:16.950Z","component":"workflow","event":"schedules","pid":50545,"count":1,"ids":["terkendali-penjualan"],"tick_seconds":30,"unattended_inference":false,"auto_approval":false}
+{"ts":"2026-11-29T12:50:16.965Z","component":"agent","event":"listening","pid":50545,"host":"127.0.0.1","port":8796,"state_dir":"/Users/operator/.tantular-virtual-office/state","ui":"/app/"}
+{"ts":"2026-11-29T13:07:29.602Z","component":"workflow","event":"schedule_slot","pid":50545,"schedule":"terkendali-penjualan","slot":"2026-11-29T13:01:00.000Z","result":"created","run_id":"wfr_06f78698-2092-4d8d-bea2-f5831015f2b1"}
+{"ts":"2026-11-29T13:10:19.795Z","component":"supervisor","event":"stop_requested","pid":50543,"signal":"SIGTERM","child_pid":50545,"grace_ms":15000}
+{"ts":"2026-11-29T13:10:19.796Z","component":"agent","event":"shutdown_started","pid":50545,"reason":"SIGTERM","grace_ms":10000}
+{"ts":"2026-11-29T13:10:19.802Z","component":"agent","event":"shutdown_complete","pid":50545}
+{"ts":"2026-11-29T13:10:19.813Z","component":"supervisor","event":"child_exited","pid":50543,"child_pid":50545,"code":0,"signal":null,"uptime_ms":1203068,"expected":true}
+{"ts":"2026-11-29T13:10:19.813Z","component":"supervisor","event":"supervisor_exit","pid":50543,"code":0,"starts":1}
+{"ts":"2026-11-29T13:10:23.095Z","component":"supervisor","event":"supervisor_started","pid":52150,"child":"/Users/operator/2026/Reference & Knowledge Based Information/AI/LLM/godel_agent_prototype/tantular-distillation/agent_service/node/main.mjs","backoff_min_ms":1000,"backoff_max_ms":30000,"stable_ms":60000,"stop_grace_ms":15000}
+{"ts":"2026-11-29T13:10:23.101Z","component":"supervisor","event":"child_started","pid":52150,"child_pid":52152,"start":1,"child":"/Users/operator/2026/Reference & Knowledge Based Information/AI/LLM/godel_agent_prototype/tantular-distillation/agent_service/node/main.mjs"}
+{"ts":"2026-11-29T13:10:23.282Z","component":"agent","event":"notice","pid":52152,"message":"TANTULAR_GATEWAY_KEY is not set: no model is configured; v1 task submission returns 503."}
+{"ts":"2026-11-29T13:10:23.293Z","component":"workflow","event":"inference_mode","pid":52152,"mode":"disabled","reason":"no model configured (TANTULAR_GATEWAY_KEY unset)","model":null}
+{"ts":"2026-11-29T13:10:23.293Z","component":"workflow","event":"configured_allowance","pid":52152,"max_requests":0,"request_seconds":90,"active_seconds":300,"max_model_attempts":1,"applies":false}
+{"ts":"2026-11-29T13:10:23.294Z","component":"workflow","event":"historical_usage","pid":52152,"requests":0,"active_seconds":0,"state_dir":"/Users/operator/.tantular-virtual-office/state","note":"recorded in this state database; history, not an allowance"}
+{"ts":"2026-11-29T13:10:23.294Z","component":"workflow","event":"remaining_allowance","pid":52152,"requests":null,"active_seconds":null,"note":"inference disabled: no model requests will be made"}
+{"ts":"2026-11-29T13:10:23.294Z","component":"workflow","event":"schedules","pid":52152,"count":1,"ids":["terkendali-penjualan"],"tick_seconds":30,"unattended_inference":false,"auto_approval":false}
+{"ts":"2026-11-29T13:10:23.309Z","component":"agent","event":"listening","pid":52152,"host":"127.0.0.1","port":8796,"state_dir":"/Users/operator/.tantular-virtual-office/state","ui":"/app/"}
+{"ts":"2026-11-29T13:10:26.271Z","component":"agent","event":"shutdown_started","pid":52152,"reason":"SIGTERM","grace_ms":10000}
+{"ts":"2026-11-29T13:10:26.275Z","component":"agent","event":"shutdown_complete","pid":52152}
+{"ts":"2026-11-29T13:10:33.426Z","component":"supervisor","event":"supervisor_started","pid":52230,"child":"/Users/operator/2026/Reference & Knowledge Based Information/AI/LLM/godel_agent_prototype/tantular-distillation/agent_service/node/main.mjs","backoff_min_ms":1000,"backoff_max_ms":30000,"stable_ms":60000,"stop_grace_ms":15000}
+{"ts":"2026-11-29T13:10:33.439Z","component":"supervisor","event":"child_started","pid":52230,"child_pid":52231,"start":1,"child":"/Users/operator/2026/Reference & Knowledge Based Information/AI/LLM/godel_agent_prototype/tantular-distillation/agent_service/node/main.mjs"}
+{"ts":"2026-11-29T13:10:33.669Z","component":"agent","event":"notice","pid":52231,"message":"TANTULAR_GATEWAY_KEY is not set: no model is configured; v1 task submission returns 503."}
+{"ts":"2026-11-29T13:10:33.681Z","component":"workflow","event":"inference_mode","pid":52231,"mode":"disabled","reason":"no model configured (TANTULAR_GATEWAY_KEY unset)","model":null}
+{"ts":"2026-11-29T13:10:33.681Z","component":"workflow","event":"configured_allowance","pid":52231,"max_requests":0,"request_seconds":90,"active_seconds":300,"max_model_attempts":1,"applies":false}
+{"ts":"2026-11-29T13:10:33.682Z","component":"workflow","event":"historical_usage","pid":52231,"requests":0,"active_seconds":0,"state_dir":"/Users/operator/.tantular-virtual-office/state","note":"recorded in this state database; history, not an allowance"}
+{"ts":"2026-11-29T13:10:33.682Z","component":"workflow","event":"remaining_allowance","pid":52231,"requests":null,"active_seconds":null,"note":"inference disabled: no model requests will be made"}
+{"ts":"2026-11-29T13:10:33.682Z","component":"workflow","event":"schedules","pid":52231,"count":1,"ids":["terkendali-penjualan"],"tick_seconds":30,"unattended_inference":false,"auto_approval":false}
+{"ts":"2026-11-29T13:10:33.697Z","component":"agent","event":"listening","pid":52231,"host":"127.0.0.1","port":8796,"state_dir":"/Users/operator/.tantular-virtual-office/state","ui":"/app/"}
+{"ts":"2026-11-29T13:20:10.424Z","component":"supervisor","event":"stop_requested","pid":52230,"signal":"SIGTERM","child_pid":52231,"grace_ms":15000}
+{"ts":"2026-11-29T13:20:10.426Z","component":"agent","event":"shutdown_started","pid":52231,"reason":"SIGTERM","grace_ms":10000}
+{"ts":"2026-11-29T13:20:10.434Z","component":"agent","event":"shutdown_complete","pid":52231}
+{"ts":"2026-11-29T13:20:10.447Z","component":"supervisor","event":"child_exited","pid":52230,"child_pid":52231,"code":0,"signal":null,"uptime_ms":577017,"expected":true}
+{"ts":"2026-11-29T13:20:10.447Z","component":"supervisor","event":"supervisor_exit","pid":52230,"code":0,"starts":1}
+{"ts":"2026-11-29T13:20:13.760Z","component":"supervisor","event":"supervisor_started","pid":54312,"child":"/Users/operator/2026/Reference & Knowledge Based Information/AI/LLM/godel_agent_prototype/tantular-distillation/agent_service/node/main.mjs","backoff_min_ms":1000,"backoff_max_ms":30000,"stable_ms":60000,"stop_grace_ms":15000}
+{"ts":"2026-11-29T13:20:13.766Z","component":"supervisor","event":"child_started","pid":54312,"child_pid":54314,"start":1,"child":"/Users/operator/2026/Reference & Knowledge Based Information/AI/LLM/godel_agent_prototype/tantular-distillation/agent_service/node/main.mjs"}
+{"ts":"2026-11-29T13:20:13.953Z","component":"agent","event":"notice","pid":54314,"message":"TANTULAR_GATEWAY_KEY is not set: no model is configured; v1 task submission returns 503."}
+{"ts":"2026-11-29T13:20:13.962Z","component":"workflow","event":"inference_mode","pid":54314,"mode":"disabled","reason":"no model configured (TANTULAR_GATEWAY_KEY unset)","model":null}
+{"ts":"2026-11-29T13:20:13.962Z","component":"workflow","event":"configured_allowance","pid":54314,"max_requests":0,"request_seconds":90,"active_seconds":300,"max_model_attempts":1,"applies":false}
+{"ts":"2026-11-29T13:20:13.962Z","component":"workflow","event":"historical_usage","pid":54314,"requests":0,"active_seconds":0,"state_dir":"/Users/operator/.tantular-virtual-office/state","note":"recorded in this state database; history, not an allowance"}
+{"ts":"2026-11-29T13:20:13.962Z","component":"workflow","event":"remaining_allowance","pid":54314,"requests":null,"active_seconds":null,"note":"inference disabled: no model requests will be made"}
+{"ts":"2026-11-29T13:20:13.962Z","component":"workflow","event":"schedules","pid":54314,"count":1,"ids":["terkendali-penjualan"],"tick_seconds":30,"unattended_inference":false,"auto_approval":false}
+{"ts":"2026-11-29T13:20:13.973Z","component":"agent","event":"listening","pid":54314,"host":"127.0.0.1","port":8796,"state_dir":"/Users/operator/.tantular-virtual-office/state","ui":"/app/"}

@@ -1,0 +1,50 @@
+Software Factory enrollment: agent_service
+
+Repository: ghifiardi/tantular-distillation
+Factory: ghifiardi/software-factory
+Scope label: factory:agent-service
+Implement label: factory:implement
+
+The initial enrollment publishes the document API, Node runtime, existing
+offline tests and the exact shared dashboard dependency files they import.
+The shared dashboard files and ops scripts are present for dependency/testing
+purposes and remain outside the agent's writable scope.
+
+Agent changes are restricted by central factory policy to:
+  agent_service/app.py
+  agent_service/README.md
+  agent_service/node/**
+  agent_service/tests/** (existing fixtures are protected)
+  agent_service/tools/**
+
+Historical evidence, archives, hidden Claude staging directories, operational
+scripts, integrations, model files, credentials and unrelated distillation
+code are outside this writable scope. The local evidence directory is not
+published by this enrollment. Selected regression fixtures are publication
+copies; personal home paths are replaced with /Users/operator and declared
+in tests/fixtures/PUBLICATION.json. Original local bytes stay unchanged.
+
+Runtime tests use Node 22.17.0 and Python 3.14, with standard libraries only:
+  node --check agent_service/node/main.mjs
+  node --test --test-concurrency=1 agent_service/tests/*.test.mjs
+
+Tests exercise temporary state and local mock servers. Live-smoke scripts,
+real schedules, provider requests and operational qualification runs are not
+part of these commands. The repository's existing Python/add-in CI remains
+unchanged and still runs independently on PRs.
+
+Activation prerequisites:
+  1. Merge the central factory policy registration and this product bootstrap.
+  2. Grant the existing FACTORY_TOKEN access to this repository.
+  3. Configure repository Actions secrets FACTORY_TOKEN,
+     CLAUDE_CODE_OAUTH_TOKEN and FACTORY_LOG_KEY through GitHub settings or
+     gh secret set. Never paste values into issues, PRs, chat or source files.
+  4. Install/authorize the Claude GitHub App for this repository.
+  5. Run the agent-service-factory-preflight workflow and confirm it passes.
+
+Open an issue with factory:agent-service for triage. Once its scope/spec is
+ready, add factory:implement to start the coding agent. Both labels are
+required for implementation, so unrelated distillation issues are ignored.
+Factory trust and budget gates still apply. Review the resulting PR before
+merging. This enrollment does not automatically synchronize local work or
+import the separate D0 defense repair running in tantular-cyber.

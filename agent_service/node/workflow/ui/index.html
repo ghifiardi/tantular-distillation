@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tantular Virtual Office — Keuangan ke Eksekutif (Prototipe)</title>
+<link rel="stylesheet" href="/app/app.css">
+<script src="/app/app.js" defer></script>
+</head>
+<body>
+<div class="banner" role="note">PROTOTIPE — DATA SINTETIS · jangan memasukkan data pelanggan, kredensial, atau data perbankan</div>
+<header class="top">
+  <div class="brand"><strong>Tantular Virtual Office</strong><span>Alur Keuangan → Eksekutif</span></div>
+  <div id="who" class="who" hidden></div>
+</header>
+
+<main>
+  <section id="login" class="card narrow">
+    <h1>Masuk</h1>
+    <p class="muted">Tempel kunci akses prototipe Anda. Kunci hanya disimpan di memori tab ini dan hilang saat halaman dimuat ulang.</p>
+    <form id="login-form" autocomplete="off">
+      <label>Kunci akses <input id="key" type="password" required spellcheck="false" autocomplete="off"></label>
+      <button type="submit">Masuk</button>
+    </form>
+    <p id="login-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <nav id="tabs" class="tabs" hidden>
+    <button data-tab="new" data-role="requester">Alur baru</button>
+    <button data-tab="runs">Daftar alur</button>
+    <button data-tab="approvals" data-role="approver">Persetujuan</button>
+  </nav>
+
+  <section id="tab-new" class="card" hidden>
+    <h1>Mulai alur Keuangan → Eksekutif</h1>
+    <ol class="steps-hint"><li>Pilih data sintetis</li><li>Tetapkan kolom, mata uang, skala, periode, dan format angka secara eksplisit</li><li>Layanan menghitung tepat dan meminta persetujuan sebelum Eksekutif memproses</li></ol>
+    <form id="source-form">
+      <fieldset><legend>1 · Sumber data sintetis</legend>
+        <label>Fixture bawaan <select id="fixture"></select></label>
+        <pre id="fixture-preview" class="preview"></pre>
+        <details><summary>Atau unggah CSV contoh sintetis</summary>
+          <p class="muted">Hanya untuk contoh sintetis. Diurai oleh parser terbatas yang sama (maks. 2 MB, 10.000 baris).</p>
+          <label>Berkas CSV <input id="upload" type="file" accept=".csv,text/csv"></label>
+          <label class="check"><input id="synthetic" type="checkbox"> Saya menyatakan berkas ini data sintetis, bukan data pelanggan.</label>
+        </details>
+        <button type="submit">Muat sumber</button>
+      </fieldset>
+    </form>
+    <form id="run-form" hidden>
+      <fieldset><legend>2 · Parameter (tidak ada yang ditebak dari nama kolom)</legend>
+        <p id="source-info" class="muted"></p>
+        <div class="grid">
+          <label>Kolom nominal <select id="amount_column" required></select></label>
+          <label>Kolom pengelompokan <select id="group_column"></select></label>
+          <label>Mata uang (ISO 4217) <input id="currency" required pattern="[A-Z]{3}" maxlength="3"></label>
+          <label>Skala (desimal) <select id="scale"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+          <label>Format angka di CSV <select id="number_format" required><option value="">— pilih —</option><option value="en">en (1,000,000.50)</option><option value="id-ID">id-ID (1.000.000,50)</option></select></label>
+          <label>Tampilan <select id="display_locale"><option value="id-ID">id-ID</option><option value="en">en</option></select></label>
+          <label>Periode mulai <input id="pstart" type="date" required></label>
+          <label>Periode akhir <input id="pend" type="date" required></label>
+          <label>Label periode <input id="plabel" required maxlength="40"></label>
+          <label>Kolom tanggal (opsional) <select id="pcolumn"></select></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>3 · Narasi model (opsional)</legend>
+        <label class="check"><input id="nfin" type="checkbox"> Narasi Keuangan oleh model</label>
+        <label class="check"><input id="nexec" type="checkbox"> Narasi Eksekutif oleh model</label>
+        <label class="check"><input id="consent" type="checkbox"> Saya setuju klaim terverifikasi (tanpa baris sumber) dikirim ke model yang dikonfigurasi.</label>
+        <p id="inference-note" class="muted"></p>
+      </fieldset>
+      <button type="submit">Jalankan alur</button>
+    </form>
+    <p id="new-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section id="tab-runs" class="card" hidden>
+    <h1>Daftar alur</h1>
+    <table class="list"><thead><tr><th>Run</th><th>Periode</th><th>Status</th><th>Deliverable</th><th>Pemohon</th><th>Dibuat</th></tr></thead><tbody id="runs-body"></tbody></table>
+  </section>
+
+  <section id="tab-approvals" class="card" hidden>
+    <h1>Persetujuan</h1>
+    <p class="muted">Anda menyetujui payload yang terikat: setiap artefak dan input Eksekutif diikat dengan sha256-nya. Perubahan apa pun setelah persetujuan membatalkan rilis.</p>
+    <div id="approvals-body"></div>
+  </section>
+
+  <section id="run" class="card" hidden>
+    <div class="run-head"><h1>Run <code id="run-id"></code></h1><div class="actions"><button id="cancel" class="danger">Batalkan alur</button><button id="retry" hidden>Coba ulang narasi Eksekutif</button></div></div>
+    <p id="run-status" class="status"></p>
+    <p id="run-error" class="error" role="alert" hidden></p>
+    <h2>Langkah</h2>
+    <table class="list"><thead><tr><th>#</th><th>Langkah</th><th>Jenis</th><th>Status</th><th>Percobaan</th><th>Catatan</th></tr></thead><tbody id="steps-body"></tbody></table>
+    <div id="views"></div>
+    <h2>Artefak</h2>
+    <table class="list"><thead><tr><th>Nama</th><th>Langkah</th><th>sha256</th><th>Otorisasi</th><th></th></tr></thead><tbody id="artifacts-body"></tbody></table>
+    <h2>Persetujuan run ini</h2><div id="run-approvals"></div>
+    <h2>Anggaran model</h2><div id="budget"></div>
+    <h2>Outbox simulasi</h2><div id="outbox"></div>
+    <h2>Jejak audit</h2>
+    <table class="list"><thead><tr><th>#</th><th>Waktu</th><th>Prinsipal</th><th>Peristiwa</th><th>Detail</th></tr></thead><tbody id="audit-body"></tbody></table>
+  </section>
+</main>
+</body>
+</html>

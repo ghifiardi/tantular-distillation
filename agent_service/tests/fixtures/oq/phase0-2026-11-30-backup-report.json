@@ -1,0 +1,36 @@
+{
+ "at": "2026-11-30T13:51:54.432Z",
+ "out_dir": "/Users/operator/.tantular-virtual-office/oq/phase0-2026-11-30T13-51-54Z/backup",
+ "checks": [
+  {
+   "ok": true,
+   "name": "backup integrity_check",
+   "detail": "ok"
+  },
+  {
+   "ok": true,
+   "name": "audit sequence contiguous",
+   "detail": "1..23 (23 rows)"
+  },
+  {
+   "ok": true,
+   "name": "every stored artifact matches its sha256",
+   "detail": "11 artifacts, 0 mismatches"
+  },
+  {
+   "ok": true,
+   "name": "every retained raw source matches its sha256",
+   "detail": "0 mismatches"
+  },
+  {
+   "ok": true,
+   "name": "zero inference rows",
+   "detail": "0"
+  },
+  {
+   "ok": true,
+   "name": "online backup ≤ 5 s",
+   "detail": "3 ms"
+  }
+ ]
+}

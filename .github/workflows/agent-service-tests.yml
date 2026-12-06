@@ -1,0 +1,52 @@
+name: agent-service-tests
+
+on:
+  pull_request:
+    paths:
+      - "agent_service/**"
+      - "Landing Page Tantular/site/public/dashboard/**"
+      - "Landing Page Tantular/site/local-dashboard/**"
+      - ".github/workflows/agent-service-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "agent_service/**"
+      - "Landing Page Tantular/site/public/dashboard/**"
+      - "Landing Page Tantular/site/local-dashboard/**"
+      - ".github/workflows/agent-service-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-service-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22.17.0"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Check runtime syntax
+        run: node --check agent_service/node/main.mjs
+      - name: Existing offline service tests
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/service-home"
+          env -i PATH="$PATH" HOME="$RUNNER_TEMP/service-home" PYTHONDONTWRITEBYTECODE=1 CI=true \
+            node --test --test-concurrency=1 agent_service/tests/*.test.mjs | tee "$RUNNER_TEMP/agent-service-tests.tap"
+      - name: Preserve actual test transcript
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-service-tests-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/agent-service-tests.tap
+          if-no-files-found: error

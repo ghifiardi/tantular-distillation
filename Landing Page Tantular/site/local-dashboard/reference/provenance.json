@@ -1,0 +1,46 @@
+{
+  "source_version": "1.1.0",
+  "adaptation": "Selected reference material only; runtime tools are implemented separately. Remote MCP endpoints are not enabled.",
+  "files": [
+    {
+      "name": "analyze",
+      "sha256": "4ee816363d944c7a959e43384576d979a414f37fff7071c0bfb8935aae10143e",
+      "source": "Data-1.1.0-v2/skills/analyze/SKILL.md"
+    },
+    {
+      "name": "explore-data",
+      "sha256": "af7590fa616360259da712b5ede5f79b817beb854c47a465f95774354988e8a2",
+      "source": "Data-1.1.0-v2/skills/explore-data/SKILL.md"
+    },
+    {
+      "name": "write-query",
+      "sha256": "4c7ef791db1f23504c457cc52de0d8855d26f176d5acf037260deb1b98e5e34e",
+      "source": "Data-1.1.0-v2/skills/write-query/SKILL.md"
+    },
+    {
+      "name": "sql-queries",
+      "sha256": "dbd5a5e2d563d83ca6d4d033206f285f503296eabff4a35545cdb4cb5302bd9a",
+      "source": "Data-1.1.0-v2/skills/sql-queries/SKILL.md"
+    },
+    {
+      "name": "build-dashboard",
+      "sha256": "6f23faa0b266820a23096f76df9d83e6b67597af4fc8c3306b4eba7e9f409f99",
+      "source": "Data-1.1.0-v2/skills/build-dashboard/SKILL.md"
+    },
+    {
+      "name": "validate-data",
+      "sha256": "1e424822043480375b80aef9416227b1c8083af749ca536568716265f79ca54b",
+      "source": "Data-1.1.0-v2/skills/validate-data/SKILL.md"
+    },
+    {
+      "name": "data-context-extractor",
+      "sha256": "b0e62ccf991f12e307425f4ca9646fa17a9502dc8fdaf74f677298ff374f48d6",
+      "source": "Data-1.1.0-v2/skills/data-context-extractor/SKILL.md"
+    }
+  ],
+  "mcp_adaptation": {
+    "source": "Data-1.1.0-v2/.mcp.json",
+    "sha256": "359c6cc16ca1aea8e709b1940d296ae4d3f9bfb1acef9d75c523a3d6b05f4939",
+    "change": "Replaced remote HTTP server entries with one local stdio server. No cloud endpoints enabled."
+  }
+}
