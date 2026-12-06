@@ -28,6 +28,11 @@ Runtime tests use Node 22.17.0 and Python 3.14, with standard libraries only:
   node --check agent_service/node/main.mjs
   node --test --test-concurrency=1 agent_service/tests/*.test.mjs
 
+All 157 tests run in macOS CI. The Linux factory agent and Linux CI run the
+153-test portable partition: check_launchd.test.mjs is macOS-specific because
+its process-attribution command uses BSD ps -E. Its four tests remain required
+in the separate macOS job; no test is marked skip or changed to pass.
+
 Tests exercise temporary state and local mock servers. Live-smoke scripts,
 real schedules, provider requests and operational qualification runs are not
 part of these commands. The repository's existing Python/add-in CI remains

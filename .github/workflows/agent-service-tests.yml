@@ -21,7 +21,11 @@ permissions:
 
 jobs:
   offline-service-tests:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
     timeout-minutes: 10
     env:
       PYTHONDONTWRITEBYTECODE: "1"
@@ -41,12 +45,21 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/service-home"
+          files=(agent_service/tests/*.test.mjs)
+          if [ "$RUNNER_OS" = Linux ]; then
+            portable=()
+            for file in "${files[@]}"; do
+              if [ "$file" != agent_service/tests/check_launchd.test.mjs ]; then portable+=("$file"); fi
+            done
+            files=("${portable[@]}")
+            echo 'Linux portable partition; all four launchd/process tests remain required in macOS CI.'
+          fi
           env -i PATH="$PATH" HOME="$RUNNER_TEMP/service-home" PYTHONDONTWRITEBYTECODE=1 CI=true \
-            node --test --test-concurrency=1 agent_service/tests/*.test.mjs | tee "$RUNNER_TEMP/agent-service-tests.tap"
+            node --test --test-concurrency=1 "${files[@]}" | tee "$RUNNER_TEMP/agent-service-tests.tap"
       - name: Preserve actual test transcript
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: agent-service-tests-${{ github.run_id }}-${{ github.run_attempt }}
+          name: agent-service-tests-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/agent-service-tests.tap
           if-no-files-found: error
