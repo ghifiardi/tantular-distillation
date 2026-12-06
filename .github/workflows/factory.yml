@@ -16,8 +16,11 @@ jobs:
     with:
       factory_repo: ghifiardi/software-factory
       data_repo: ghifiardi/software-factory-data
+      inference_profile: >-
+        ${{ contains(github.event.issue.labels.*.name, 'factory:glm-5.4') && contains(github.event.issue.labels.*.name, 'factory:glm-5.3-flash') && 'invalid-conflicting-labels' || contains(github.event.issue.labels.*.name, 'factory:glm-5.4') && 'glm-5.4' || contains(github.event.issue.labels.*.name, 'factory:glm-5.3-flash') && 'glm-5.3-flash' || 'claude' }}
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
       FACTORY_TOKEN: ${{ secrets.FACTORY_TOKEN }}
       FACTORY_LOG_KEY: ${{ secrets.FACTORY_LOG_KEY }}
 
@@ -34,7 +37,10 @@ jobs:
     with:
       factory_repo: ghifiardi/software-factory
       data_repo: ghifiardi/software-factory-data
+      inference_profile: >-
+        ${{ contains(github.event.issue.labels.*.name, 'factory:glm-5.4') && contains(github.event.issue.labels.*.name, 'factory:glm-5.3-flash') && 'invalid-conflicting-labels' || contains(github.event.issue.labels.*.name, 'factory:glm-5.4') && 'glm-5.4' || contains(github.event.issue.labels.*.name, 'factory:glm-5.3-flash') && 'glm-5.3-flash' || 'claude' }}
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
       FACTORY_TOKEN: ${{ secrets.FACTORY_TOKEN }}
       FACTORY_LOG_KEY: ${{ secrets.FACTORY_LOG_KEY }}

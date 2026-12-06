@@ -42,7 +42,7 @@ Activation prerequisites:
   1. Merge the central factory policy registration and this product bootstrap.
   2. Grant the existing FACTORY_TOKEN access to this repository.
   3. Configure repository Actions secrets FACTORY_TOKEN,
-     CLAUDE_CODE_OAUTH_TOKEN and FACTORY_LOG_KEY through GitHub settings or
+     CLAUDE_CODE_OAUTH_TOKEN, ZAI_API_KEY and FACTORY_LOG_KEY through GitHub settings or
      gh secret set. Never paste values into issues, PRs, chat or source files.
   4. Install/authorize the Claude GitHub App for this repository.
   5. Run the agent-service-factory-preflight workflow and confirm it passes.
@@ -53,3 +53,20 @@ required for implementation, so unrelated distillation issues are ignored.
 Factory trust and budget gates still apply. Review the resulting PR before
 merging. This enrollment does not automatically synchronize local work or
 import the separate D0 defense repair running in tantular-cyber.
+
+Model selection (set the label before factory:implement):
+  no GLM label           Claude subscription, the default
+  factory:glm-5.4        GLM-5.4 on your direct Z.AI Coding Plan
+  factory:glm-5.3-flash  GLM-5.3-Flash on your direct Z.AI Coding Plan
+Both GLM labels together are rejected. Missing selected-provider credentials
+block the run; there is no automatic cross-provider retry. Existing factory
+repositories retain their current global default. The runner remains Claude
+Code for all three choices. The direct GLM route is fixed to
+https://api.z.ai/api/anthropic and uses only the ZAI_API_KEY secret.
+
+The log-encryption secret FACTORY_LOG_KEY has already been installed with
+explicit owner approval and verified against the factory's public key.
+Run agent-service-factory-preflight for each profile you intend to use.
+Preflight checks configuration and credential presence, not provider model
+quality or subscription quota. A bounded coding trial is still required to
+qualify a GLM model for this particular factory workflow.
