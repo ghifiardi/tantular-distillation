@@ -594,6 +594,20 @@ test('failed exact computation stops the run before any model call; raw divergen
   } finally { await t.stop(); }
 });
 
+test('running-sum overflow fails the run (not queued) and releases the active-run slot', async () => {
+  const t = await start();
+  try {
+    const big = '600000000000000000';
+    const up = await t.call('POST', '/v1/workflow-sources', { name: 'x.csv', format: 'csv', content: `region,revenue\nA,${big}\nA,${big}\n`, synthetic: true });
+    const body = { ...t.runBody(up.json.id), scale: 0 };
+    const id = (await t.call('POST', '/v1/workflow-runs', body)).json.id;
+    const r = await t.until(id, x => x.status === 'failed');
+    assert.equal(r.error.code, 'amount_out_of_range'); assert.deepEqual(r.error.detail, { line: 3 });
+    assert.ok(!JSON.stringify(r).includes(big));
+    assert.equal(t.db.prepare("SELECT COUNT(*) AS n FROM wf_runs WHERE status IN ('queued','running','awaiting_approval')").get().n, 0);
+  } finally { await t.stop(); }
+});
+
 test('restart: an interrupted model attempt is charged, not replayed, and falls back; the run continues', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'wf-restart-'));
   const file = join(dir, 's.sqlite');
