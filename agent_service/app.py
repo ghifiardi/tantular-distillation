@@ -23,7 +23,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.respond(404, {"error": "Not found"})
         key = os.environ.get("AGENT_API_KEY", "")
         supplied = self.headers.get("Authorization", "")
-        if not key or not hmac.compare_digest(supplied, f"Bearer {key}"):
+        if not key or not hmac.compare_digest(supplied.encode("utf-8"), f"Bearer {key}".encode("utf-8")):
             return self.respond(401, {"error": "Unauthorized"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
