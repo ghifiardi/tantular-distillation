@@ -387,6 +387,29 @@ test('per-client active task limit and request rate limit', async () => {
   } finally { await r.stop(); }
 });
 
+test('sourcesPerClient holds under concurrent slow uploads (limit re-checked at insert)', async () => {
+  const t = await start({ limits: { sourcesPerClient: 2 } });
+  try {
+    // All requests send their headers at once (passing the first check), then their bodies
+    // arrive after a delay, so every request saw count=0 when it was checked.
+    const N = 6;
+    const slowUpload = () => new Promise((resolve, reject) => {
+      const body = JSON.stringify({ name: 'sales.csv', format: 'csv', content: CSV });
+      const req = http.request({ host: '127.0.0.1', port: t.svc.server.address().port, path: '/v1/sources', method: 'POST',
+        headers: { authorization: `Bearer ${KEY_A}`, 'content-type': 'application/json', 'content-length': Buffer.byteLength(body) } },
+        res => { let text = ''; res.on('data', c => text += c); res.on('end', () => resolve({ status: res.statusCode, json: JSON.parse(text) })); });
+      req.on('error', reject);
+      req.flushHeaders();
+      setTimeout(() => { req.end(body); }, 150); // the body arrives only after every request is in flight
+    });
+    const results = await Promise.all(Array.from({ length: N }, slowUpload));
+    assert.equal(results.filter(r => r.status === 201).length, 2, 'exactly sourcesPerClient uploads may succeed');
+    assert.equal(results.filter(r => r.status === 429).length, N - 2);
+    assert.ok(results.filter(r => r.status === 429).every(r => r.json.code === 'source_limit'));
+    assert.equal(t.store.countSources('alpha'), 2);
+  } finally { await t.stop(); }
+});
+
 test('gateway adapter: loopback fake gateway returns real OpenAI-style tool_calls end to end', async () => {
   const seen = [];
   let n = 0;
