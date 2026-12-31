@@ -118,6 +118,9 @@ export function createService({ store, clients, connectors = [], model = null, l
       const body = await readBody(req, L.sourceBytes);
       let s;
       try { s = await ingest(body, { connectors, client: client.id }); } catch (e) { if (e instanceof InputError) throw new HttpError(400, e.code, e.message); throw e; }
+      // Re-check right before the insert, with no await in between: concurrent slow uploads that
+      // all passed the first check cannot then all write past the limit.
+      if (store.countSources(client.id) >= L.sourcesPerClient) throw new HttpError(429, 'source_limit', `At most ${L.sourcesPerClient} stored sources per client.`);
       const id = store.addSource({ owner: client.id, name: s.name, kind: s.kind, origin: s.origin, profile: s.profile, dataset: s.dataset });
       store.audit(client.id, 'source.created', null, `${id} ${s.kind} rows=${s.dataset.rows.length}`);
       return send(res, 201, { id, name: s.name, kind: s.kind, profile: s.profile, warnings: s.warnings ?? [] });
